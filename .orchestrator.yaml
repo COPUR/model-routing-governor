@@ -1,0 +1,53 @@
+schema_version: 1
+kind: idea
+stage: v_sketch
+next_stage: v_draft
+target_mvp_tag: v0.1
+family: PLT
+target_repository: COPUR/model-routing-governor
+summary: >-
+  Standalone quota-aware model and effort routing governor for LLM agent
+  dispatch on Java 21, Spring Boot 3.x and Spring AI: scored tier and
+  thinking-depth selection with fail-closed refusal, GREEN/AMBER/RED quota
+  bands with hysteresis, band caps beaten by gate-debt floors, per-tier rate
+  budgets where floored work waits instead of being downgraded, quota-error
+  backoff without same-tier retry, explainable routing records, multi-provider
+  and multi-pool support, a Spring AI starter and a REST service, shadow mode
+  against the current Python governor, Postgres with Flyway, transactional
+  outbox, and no continuous external dependency.
+stack:
+  language: java-21
+  framework: spring-boot-3.x
+  ai: spring-ai
+bounded_contexts:
+  - scoring
+  - routing
+  - quota
+  - policy
+  - ledger
+reference_behavior:
+  repository: COPUR/chief-orchestrator
+  files:
+    - src/orchestrator/quota_governor.py
+    - src/orchestrator/quota_budget.py
+    - src/orchestrator/quota_governor_wf.py
+    - src/orchestrator/model_routing.py
+    - config/routing-table.yaml
+  pull_requests: [221, 222, 224]
+artifacts:
+  hld: docs/HLD.md
+  implementation_design: docs/IMPLEMENTATION_DESIGN.md
+  exceptions: docs/EXCEPTIONS.md
+  recovery: docs/RECOVERY.md
+  coe_thresholds: docs/COE_THRESHOLDS.md
+  migration: docs/MIGRATION.md
+  reference_behavior: docs/REFERENCE_BEHAVIOR.md
+  features:
+    - features/effort_scoring_and_tier_selection.feature
+    - features/quota_bands.feature
+    - features/band_caps_floors_and_budgets.feature
+    - features/quota_error_backoff.feature
+    - features/routing_record.feature
+    - features/multi_provider_pools.feature
+    - features/shadow_mode.feature
+    - features/resilience_and_recovery.feature
