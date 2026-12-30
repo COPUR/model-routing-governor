@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Validate pinned build
+        run: ./mvnw -B -ntp -q validate
+      - name: Reject floating versions
+        run: |
+          if grep -rnE '<version>(LATEST|RELEASE|latest.release|latest.integration|\[.*\]|\(.*\))</version>' --include=pom.xml .; then
+            echo "Floating dependency versions are not allowed"; exit 1
+          fi
+      - name: Parse Gherkin features
+        run: |
+          python3 -m pip install --quiet gherkin-official
+          python3 - <<'PY'
+          import glob, sys
+          from gherkin.parser import Parser
+          bad = 0
+          for f in sorted(glob.glob("features/*.feature")):
+              try:
+                  Parser().parse(open(f, encoding="utf-8").read())
+                  print("OK", f)
+              except Exception as e:
+                  bad += 1
+                  print("FAIL", f, e)
+          sys.exit(1 if bad else 0)
+          PY

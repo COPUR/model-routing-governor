@@ -4,7 +4,9 @@
 
 ---
 
-## 1. Module Layout (Maven multi-module, Java 21)
+## 1. Module Layout (Maven multi-module, Java 25)
+
+Pinned dependency versions and the version rule are in [VERSIONS.md](VERSIONS.md); the parent pom.xml and governor-bom/pom.xml carry the pins.
 
 ```
 model-routing-governor/
@@ -264,6 +266,7 @@ Startup validation fails if: any default effort/tier/model/thinking value is con
 ## 7. Versioning
 
 - **Product:** semantic versioning; `v0.1` is the MVP.
+- **Dependencies:** latest stable, pinned, auto-bumped by Dependabot (see [VERSIONS.md](VERSIONS.md)).
 - **API:** path version `/api/v1`; additive changes only within a major version.
 - **Policy:** every routing table / threshold set has a `policy_version` and SHA-256, stored in `mrg.policy_versions` and on every record.
 - **Scorer:** `scorer_version` (`rule-table` or ONNX artifact id + hash).

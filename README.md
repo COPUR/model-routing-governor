@@ -1,6 +1,6 @@
 # model-routing-governor
 
-Standalone, quota-aware model and effort routing governor for LLM agent dispatch, built on **Java 21**, **Spring Boot 3.x** and **Spring AI**.
+Standalone, quota-aware model and effort routing governor for LLM agent dispatch, built on **Java 25** (latest LTS), **Spring Boot 4.2.1** and **Spring AI 2.1.1**. Version rule: *latest stable, pinned, auto-bumped* (see [docs/VERSIONS.md](docs/VERSIONS.md)).
 
 It decides, for every agent dispatch, **which capability tier, model, effort and thinking depth** to use, and **whether the dispatch may run now**, given the remaining quota of each provider pool. Every decision is scored (never defaulted), recorded with its rationale, and published as a domain event.
 
@@ -48,6 +48,8 @@ This repository follows the three-stage autonomous solution lifecycle:
 | CoE Thresholds | [docs/COE_THRESHOLDS.md](docs/COE_THRESHOLDS.md) | Operational excellence, resilience, performance, DORA and BCP targets |
 | Migration Path | [docs/MIGRATION.md](docs/MIGRATION.md) | Shadow mode beside the Python governor and later switch-over |
 | Reference Behavior | [docs/REFERENCE_BEHAVIOR.md](docs/REFERENCE_BEHAVIOR.md) | Ported rules and thresholds from the Python governor |
+| Versions | [docs/VERSIONS.md](docs/VERSIONS.md) | Version rule and exact pinned versions (Java 25, Spring Boot 4.2.1, Spring AI 2.1.1, ...) |
+| Build skeleton | [pom.xml](pom.xml), [governor-bom/pom.xml](governor-bom/pom.xml), [.github/dependabot.yml](.github/dependabot.yml), [.github/workflows/ci.yml](.github/workflows/ci.yml) | Pinned parent and BOM, Dependabot policy, CI validation |
 | Gherkin Specifications | [features/](features/) | Executable BDD source of truth |
 
 ## Bounded Contexts

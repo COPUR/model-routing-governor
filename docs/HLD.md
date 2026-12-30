@@ -1,7 +1,7 @@
 # High-Level Design (HLD): Quota-Aware Model Routing Governor
 
 **Stage:** `v_sketch`
-**Stack:** Java 21, Spring Boot 3.x, Spring AI, PostgreSQL (Flyway), Micrometer + OpenTelemetry.
+**Stack:** Java 25 (latest LTS), Spring Boot 4.2.1, Spring AI 2.1.1, PostgreSQL (Flyway 13.15.0), Micrometer 1.18.1 + OpenTelemetry 1.69.1. Exact pins and the version rule are in [VERSIONS.md](VERSIONS.md).
 **Behavior spec:** [REFERENCE_BEHAVIOR.md](REFERENCE_BEHAVIOR.md).
 
 ---

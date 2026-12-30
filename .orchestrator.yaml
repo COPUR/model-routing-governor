@@ -7,7 +7,7 @@ family: PLT
 target_repository: COPUR/model-routing-governor
 summary: >-
   Standalone quota-aware model and effort routing governor for LLM agent
-  dispatch on Java 21, Spring Boot 3.x and Spring AI: scored tier and
+  dispatch on Java 25, Spring Boot 4.2.x and Spring AI: scored tier and
   thinking-depth selection with fail-closed refusal, GREEN/AMBER/RED quota
   bands with hysteresis, band caps beaten by gate-debt floors, per-tier rate
   budgets where floored work waits instead of being downgraded, quota-error
@@ -16,9 +16,10 @@ summary: >-
   against the current Python governor, Postgres with Flyway, transactional
   outbox, and no continuous external dependency.
 stack:
-  language: java-21
-  framework: spring-boot-3.x
-  ai: spring-ai
+  language: java-25
+  framework: spring-boot-4.2.1
+  ai: spring-ai-2.1.1
+  version_rule: latest stable, pinned, auto-bumped
 bounded_contexts:
   - scoring
   - routing
@@ -42,6 +43,7 @@ artifacts:
   coe_thresholds: docs/COE_THRESHOLDS.md
   migration: docs/MIGRATION.md
   reference_behavior: docs/REFERENCE_BEHAVIOR.md
+  versions: docs/VERSIONS.md
   features:
     - features/effort_scoring_and_tier_selection.feature
     - features/quota_bands.feature
